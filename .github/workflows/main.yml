@@ -48,3 +48,11 @@ jobs:
           # даже если working-directory задан выше
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 7
+
+      - name: Push web build to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Auto build web [skip ci]" || echo "nothing to commit"
+          git push
