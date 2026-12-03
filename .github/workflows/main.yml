@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main, master ]
   workflow_dispatch: # Позволяет запускать сборку вручную
+  
+permissions:
+  contents: write
 
 jobs:
   build:
