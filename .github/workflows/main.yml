@@ -39,7 +39,6 @@ jobs:
         run: flutter pub get
 
       - name: Build Web
-        # ВАЖНО: --base-href должен совпадать с именем репозитория (apk)
         run: flutter build web --release --base-href "/apk/"
 
       - name: Push web to gh-pages
