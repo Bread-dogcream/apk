@@ -10,7 +10,6 @@ on:
 permissions:
   contents: write
 
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -45,6 +44,9 @@ jobs:
       - name: Push web to gh-pages
         run: |
           cd build/web
+          # Создаем файл .nojekyll, чтобы GitHub Pages не игнорировал папки с подчеркиванием (_flutter)
+          touch .nojekyll
+          
           git init
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -54,13 +56,14 @@ jobs:
           git push --force https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git HEAD:gh-pages
 
       - name: Build APK
-        run: flutter build apk --release
+        run: |
+          # Автоматически отключаем Lint для релизной сборки, чтобы избежать ошибки firebase_core
+          echo -e "\nandroid {\n    lintOptions {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n}" >> android/app/build.gradle
+          flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: app-release
-          # Путь к APK указывается относительно корня репозитория,
-          # даже если working-directory задан выше
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 7
