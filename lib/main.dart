@@ -2,19 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
-
-// Если у вас есть файл firebase_options.dart, раскомментируйте строку ниже:
-// import 'firebase_options.dart';
+import 'firebase_options.dart';
 
 void main() async {
-  // Обязательно для инициализации плагинов перед запуском приложения
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // Инициализация Firebase
-  // Если используете firebase_options.dart, замените на:
-  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await Firebase.initializeApp();
-  
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const MyApp());
 }
 
