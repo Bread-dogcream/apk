@@ -64,3 +64,9 @@ jobs:
           name: app-release
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 7
+          
+      - name: Create Android platform files
+      run: |
+        if [ ! -d "android" ]; then
+        flutter create --platforms=android .
+        fi 
