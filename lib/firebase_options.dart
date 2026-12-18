@@ -17,7 +17,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyAVCTC7MymAiXxjGJ8oOVkYr35oqXqBy2g',
-    appId: '1:320863683462:web:26036e437c8173096be207',
+    appId: '1:320863683462:android:d915de3df453871c6be207',
     messagingSenderId: '320863683462',
     projectId: 'clientindex-101a3',
     authDomain: 'clientindex-101a3.firebaseapp.com',
@@ -29,7 +29,7 @@ class DefaultFirebaseOptions {
   // до добавления Android-приложения в консоли Firebase.
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAVCTC7MymAiXxjGJ8oOVkYr35oqXqBy2g',
-    appId: '1:320863683462:web:26036e437c8173096be207',
+    appId: '1:320863683462:android:d915de3df453871c6be207',
     messagingSenderId: '320863683462',
     projectId: 'clientindex-101a3',
     storageBucket: 'clientindex-101a3.firebasestorage.app',
