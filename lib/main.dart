@@ -87,7 +87,7 @@ class _MyHomePageState extends State<MyHomePage> {
             // ===== КНОПКА ВХОДА ЧЕРЕЗ GITHUB =====
             ElevatedButton.icon(
               icon: const Icon(Icons.login),
-              label: const Text('Войти через GitHub'),
+              label: const Text('Войти через GitHub!!!'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.black, // Цвет как у GitHub
                 foregroundColor: Colors.white,
